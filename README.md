@@ -5,6 +5,7 @@ Currently has support for
 * JAWS
 * Windows SAPI
 * Voice Over (unverified)
+* Orca (unverified)
 
 ## NVDA Functions
 * nvdaController_testIfRunning(): Checks whether NVDA is running
@@ -38,5 +39,9 @@ The actual function in the nvdaController interface is commented out for now.
 ## Voice Over Functions (unverified)
 * announce(String text): Sends text for Voice over to speak
 
-## Coming soon
-* Orca support
+## Orca Functions (unverified)
+* say(String text): Sends text for orca to speak
+* stop(): Stops orca speech
+* pause(): Pauses orca speech
+* resume(): Resumes orca speech
+* close(): Closes the connection to speech dispatcher
