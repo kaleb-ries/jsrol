@@ -4,6 +4,7 @@ Currently has support for
 * NVDA
 * JAWS
 * Windows SAPI
+* Voice Over (unverified)
 
 ## NVDA Functions
 * nvdaController_testIfRunning(): Checks whether NVDA is running
@@ -34,6 +35,8 @@ The actual function in the nvdaController interface is commented out for now.
 * pause(): Pauses SAPI speech
 * resume(): Resumes SAPI speech
 
+## Voice Over Functions (unverified)
+* announce(String text): Sends text for Voice over to speak
+
 ## Coming soon
-* Voice over support
 * Orca support
