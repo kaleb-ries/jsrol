@@ -46,7 +46,7 @@ public class Nvda {
 		}
 
 		default int nvdaController_speakSsml(WString ssml, boolean asynchronous) {
-			return nvdaController_speakSsml(ssml, SYMBOL_LEVEL_ALL, PRIORITY_NORMAL, asynchronous);
+			return nvdaController_speakSsml(ssml, SYMBOL_LEVEL_UNCHANGED, PRIORITY_NORMAL, asynchronous);
 		}
 	}
 
