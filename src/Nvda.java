@@ -3,6 +3,7 @@ import com.sun.jna.Native;
 import com.sun.jna.Platform;
 import com.sun.jna.WString;
 import com.sun.jna.ptr.IntByReference;
+import java.io.File;
 
 public class Nvda {
 
@@ -30,8 +31,8 @@ public class Nvda {
 
     public Nvda() {
         String arch = Platform.is64Bit() ? "x64" : "x86";
-        String dllPath = System.getProperty("user.dir") + "/natives/" + arch;
-        System.setProperty("jna.library.path", dllPath);
+        File dllDir = new File(System.getProperty("user.dir"), "../natives/" + arch);
+        System.setProperty("jna.library.path", dllDir.getAbsolutePath());
 
         lib = Native.load("nvdaControllerClient", NvdaController.class);
 
@@ -45,39 +46,39 @@ public class Nvda {
         return lib.nvdaController_testIfRunning() == 0;
     }
 
-    /** Speaks plain text. */
-    public void say(String text) {
-        lib.nvdaController_speakText(new WString(text));
+    /** Speaks plain text. Returns true if NVDA accepted it. */
+    public boolean say(String text) {
+        return lib.nvdaController_speakText(new WString(text)) == 0;
     }
 
-    /** Immediately stops any speech NVDA is currently producing. */
-    public void stop() {
-        lib.nvdaController_cancelSpeech();
+    /** Immediately stops any speech NVDA is currently producing. Returns true on success. */
+    public boolean stop() {
+        return lib.nvdaController_cancelSpeech() == 0;
     }
 
-    /** Sends a message to the connected braille display. */
-    public void braille(String message) {
-        lib.nvdaController_brailleMessage(new WString(message));
+    /** Sends a message to the connected braille display. Returns true on success. */
+    public boolean braille(String message) {
+        return lib.nvdaController_brailleMessage(new WString(message)) == 0;
     }
 
     /** Speaks SSML markup with default symbol level, normal priority, asynchronously. */
-    public void speakSsml(String ssml) {
-        speakSsml(ssml, SYMBOL_LEVEL_UNCHANGED, PRIORITY_NORMAL, true);
+    public boolean speakSsml(String ssml) {
+        return speakSsml(ssml, SYMBOL_LEVEL_UNCHANGED, PRIORITY_NORMAL, true);
     }
 
     /** Speaks SSML markup with a specific symbol level. */
-    public void speakSsml(String ssml, int symbolLevel) {
-        speakSsml(ssml, symbolLevel, PRIORITY_NORMAL, true);
+    public boolean speakSsml(String ssml, int symbolLevel) {
+        return speakSsml(ssml, symbolLevel, PRIORITY_NORMAL, true);
     }
 
     /** Speaks SSML markup with a specific symbol level and priority. */
-    public void speakSsml(String ssml, int symbolLevel, int priority) {
-        speakSsml(ssml, symbolLevel, priority, true);
+    public boolean speakSsml(String ssml, int symbolLevel, int priority) {
+        return speakSsml(ssml, symbolLevel, priority, true);
     }
 
-    /** Speaks SSML markup with full control over all options. */
-    public void speakSsml(String ssml, int symbolLevel, int priority, boolean asynchronous) {
-        lib.nvdaController_speakSsml(new WString(ssml), symbolLevel, priority, asynchronous);
+    /** Speaks SSML markup with full control over all options. Returns true if NVDA accepted it. */
+    public boolean speakSsml(String ssml, int symbolLevel, int priority, boolean asynchronous) {
+        return lib.nvdaController_speakSsml(new WString(ssml), symbolLevel, priority, asynchronous) == 0;
     }
 
     /** Gets the process ID of the running NVDA instance, or -1 if unavailable. */

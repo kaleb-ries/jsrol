@@ -4,8 +4,17 @@ Currently has support for
 * NVDA
 * JAWS
 * Windows SAPI
-* Voice Over (unverified)
+* Voice Over (incomplete)
 * Orca (unverified)
+
+## Jsrol Functions (uses the active screen reader)
+* output(String text, boolean interrupt=false): sends text for the active screen reader to speak and send to braille devices with an optional argument for interrupting speech which defaults to false
+* say(String text, boolean interrupt=false): sends text for the active screen reader to speak with an optional argument for interrupt which defaults to false
+* braille(String text): Sends text for the active screen reader to send to braille devices for screen readers that support it
+* stop(): Stops speech for screen readers that support it
+* pause(): Pauses speech for screen readers that support it
+* resume(): Resumes speech for screen readers that support it
+
 
 ## NVDA Functions
 * isRunning(): Checks whether NVDA is running
@@ -14,11 +23,6 @@ Currently has support for
 * braille(String message): Sends a message to NVDA for braille devices
 * getProcessId() (NVDA 2024.1 and later): Returns the process id for the current instance of NVDA or -1 if not found
 * speakSsml(String ssml, symbol_level (default unchanged), priority_level (default normal), asynchronous (default true)) (NVDA 2024.1 and later): Sends text for NVDA to speak with provided symbol_level, priority_level, and asynchronous boolean
-
-### Note about onSsmlMarkReached
-I am just going to let that code hang there, but I have doubts that it will work. I will update it when I have time.
-On the off chance that someone actually does download this small file, they can absolutely edit it if they know what they are doing.
-The actual function in the nvdaController interface is commented out for now.
 
 ## JAWS Functions
 * sayString(String text, boolean interrupt (default false)): Sends text for JAWS to speak with an optional additional argument to interrupt the JAWS speech queue
@@ -33,8 +37,8 @@ The actual function in the nvdaController interface is commented out for now.
 * pause(): Pauses SAPI speech
 * resume(): Resumes SAPI speech
 
-## Voice Over Functions (unverified)
-* announce(String text): Sends text for Voice over to speak
+## Voice Over Functions (incomplete)
+* announce(String text) (incomplete/shouldn't work at this time): Sends text for Voice over to speak
 
 ## Orca Functions (unverified)
 * say(String text): Sends text for orca to speak
