@@ -4,10 +4,18 @@ Currently has support for
 * NVDA
 * JAWS
 * Windows SAPI
-* Voice Over (incomplete)
+* Voice Over (unverified)
 * Orca (unverified)
 
-## Jsrol Functions (uses the active screen reader)
+## Note
+This code is very messy. One day I will have to clean it up. For now, it will work in a pinch if anyone needs it.
+
+## Jsrol (uses the active screen reader)
+### Example
+```Java
+Jsrol.output("Hello World");
+```
+### Functions
 * output(String text, boolean interrupt=false): sends text for the active screen reader to speak and send to braille devices with an optional argument for interrupting speech which defaults to false
 * say(String text, boolean interrupt=false): sends text for the active screen reader to speak with an optional argument for interrupt which defaults to false
 * braille(String text): Sends text for the active screen reader to send to braille devices for screen readers that support it
@@ -15,8 +23,14 @@ Currently has support for
 * pause(): Pauses speech for screen readers that support it
 * resume(): Resumes speech for screen readers that support it
 
+## NVDA
+### Example
+```Java
+Nvda nvda = new Nvda();
+nvda.say("Hello World");
+```
 
-## NVDA Functions
+### Functions
 * isRunning(): Checks whether NVDA is running
 * say(String text): Sends text for NVDA to speak
 * stop(): Pauses NVDA
@@ -25,6 +39,7 @@ Currently has support for
 * speakSsml(String ssml, symbol_level (default unchanged), priority_level (default normal), asynchronous (default true)) (NVDA 2024.1 and later): Sends text for NVDA to speak with provided symbol_level, priority_level, and asynchronous boolean
 
 ## JAWS Functions
+
 * sayString(String text, boolean interrupt (default false)): Sends text for JAWS to speak with an optional additional argument to interrupt the JAWS speech queue
 * stopSpeech(): Stop the JAWS speech queue
 * runFunction(String name): Runs a built-in JAWS function by name
@@ -37,7 +52,7 @@ Currently has support for
 * pause(): Pauses SAPI speech
 * resume(): Resumes SAPI speech
 
-## Voice Over Functions (incomplete)
+## Voice Over Functions (unverified)
 * announce(String text) (incomplete/shouldn't work at this time): Sends text for Voice over to speak
 
 ## Orca Functions (unverified)
